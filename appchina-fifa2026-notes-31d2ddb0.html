@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界杯 · 导航页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #faf9f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      color: #1e1e1e;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem 0;
+    }
+    /* 导航条 ———— 极简留白 */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0 1rem 0;
+      border-bottom: 1px solid #e6e4e0;
+      margin-bottom: 3rem;
+    }
+    .nav-brand {
+      font-weight: 450;
+      letter-spacing: 0.03em;
+      color: #3b3b3b;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #5a5855;
+      font-size: 0.95rem;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover {
+      color: #1b1b1b;
+    }
+    /* hero 段落 */
+    .hero {
+      margin-bottom: 3.2rem;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 420;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: #111;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #3e3d3b;
+      max-width: 600px;
+    }
+    .hero a {
+      color: #1e1e1e;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.15s;
+    }
+    .hero a:hover {
+      opacity: 0.65;
+    }
+    /* 核心介绍 + 小标题层级 */
+    .intro-section {
+      margin-bottom: 3rem;
+    }
+    .intro-section h2 {
+      font-size: 1.5rem;
+      font-weight: 410;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      color: #222;
+      border-left: 3px solid #d6d2cd;
+      padding-left: 1rem;
+    }
+    .intro-section p {
+      margin-bottom: 0.9rem;
+      color: #3a3937;
+    }
+    /* 三个场景模块 ———— 卡片极轻 */
+    .scenes {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      margin-bottom: 3.5rem;
+    }
+    .scene-card {
+      background: #ffffff;
+      padding: 1.8rem 1.8rem 2rem 1.8rem;
+      border-radius: 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 0 0 1px #efedea;
+      transition: box-shadow 0.2s;
+    }
+    .scene-card:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 0 0 1px #dcd9d4;
+    }
+    .scene-card h3 {
+      font-size: 1.25rem;
+      font-weight: 430;
+      margin-bottom: 0.6rem;
+      color: #1f1f1f;
+      letter-spacing: -0.01em;
+    }
+    .scene-card p {
+      color: #464442;
+      font-size: 0.98rem;
+    }
+    .scene-card a {
+      color: #1f1f1f;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+    .scene-card a:hover {
+      opacity: 0.7;
+    }
+    /* 常见说明 FAQ 摘要 */
+    .faq-note {
+      margin-top: 1rem;
+      margin-bottom: 3rem;
+      padding: 1.4rem 0;
+      border-top: 1px solid #eae6e1;
+      border-bottom: 1px solid #eae6e1;
+    }
+    .faq-note h4 {
+      font-size: 1rem;
+      font-weight: 450;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #6b6864;
+      margin-bottom: 1rem;
+    }
+    .faq-item {
+      margin-bottom: 1.2rem;
+    }
+    .faq-item strong {
+      display: inline-block;
+      font-weight: 470;
+      color: #1f1e1c;
+      margin-bottom: 0.15rem;
+    }
+    .faq-item p {
+      color: #4d4b48;
+      font-size: 0.95rem;
+    }
+    /* 提示 / footer */
+    .foot-note {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #7b7874;
+      border-top: 1px solid #eae6e1;
+      padding-top: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .foot-note a {
+      color: #3b3a37;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .foot-note a:hover {
+      opacity: 0.65;
+    }
+    /* 响应式 */
+    @media (max-width: 540px) {
+      body {
+        padding: 0 1rem;
+      }
+      .page {
+        padding: 1.8rem 0 3rem 0;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .scene-card {
+        padding: 1.4rem 1.2rem;
+      }
+      .foot-note {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 轻量导航 -->
+  <nav class="nav">
+    <span class="nav-brand">世界杯 · 再次访问</span>
+    <ul class="nav-links">
+      <li><a href="#">回顾</a></li>
+      <li><a href="#">收藏</a></li>
+      <li><a href="#">持续关注</a></li>
+    </ul>
+  </nav>
+
+  <!-- hero —— 从再次访问、收藏和持续关注展开 -->
+  <div class="hero">
+    <h1>再次打开那个页面</h1>
+    <p>
+      有些页面值得反复回去——不是因为它总在变化，而是因为你每次打开都会想起之前那一刻。  
+      如果你曾经收藏过 <a href="https://appchina-fifa2026.com">世界杯</a>，那么今天正好再点开一次，也许界面没变，但你的感受可能不同。
+    </p>
+  </div>
+
+  <!-- 核心介绍：克制叙述 -->
+  <div class="intro-section">
+    <h2>为什么收藏它</h2>
+    <p>
+      这个站点不制造喧哗，也不靠弹窗留住你。它只是安静地呈现关于世界杯的信息结构：赛程、队伍、历史片段。  
+      你不需要重新搜索，不需要翻看碎片消息——收藏夹里的那个链接就是最直接的入口。
+    </p>
+    <p>
+      两年多来，它保持着一致的视觉语言，没有突然改版，也没有植入无关内容。对于想持续了解世界杯动态的人来说，这是一种少有的稳定感。
+    </p>
+  </div>
+
+  <!-- 三个场景模块 -->
+  <div class="scenes">
+    <div class="scene-card">
+      <h3>场景 · 赛前翻看</h3>
+      <p>
+        比赛日之前，你打开收藏夹，点开那个熟悉的页面。不需要注册，不需要登录。赛程、对阵、场馆分布都平铺在那里。  
+        你只是确认一下时间，或者看看下一轮可能碰到的对手。<br>
+        <a href="https://appchina-fifa2026.com">世界杯</a>的页面结构让人很快找到这些信息，不会迷失在多层菜单里。
+      </p>
+    </div>
+    <div class="scene-card">
+      <h3>场景 · 赛后回味</h3>
+      <p>
+        终场哨响之后，你有时会回到那个页面，不是为了看结果——结果你已经知道了——而是为了看小组积分的变化，或者确认某支球队的晋级路径。  
+        页面更新得不算快，但每一次变动都扎实。你把它当作一个安静的信息锚点，而不是信息流。
+      </p>
+    </div>
+    <div class="scene-card">
+      <h3>场景 · 持续关注</h3>
+      <p>
+        有些关注不需要每天刷新，只需要一个稳定的地方，每隔一段时间回去看一眼。收藏夹里的那个链接就是这样的存在。  
+        它不催促你，也不会因为你很久没来就发推送。你主动想起，主动打开，仅此而已。
+      </p>
+    </div>
+  </div>
+
+  <!-- 常见说明·FAQ 摘要 -->
+  <div class="faq-note">
+    <h4>简短说明</h4>
+    <div class="faq-item">
+      <strong>关于访问频率</strong>
+      <p>页面内容随赛事进程更新，但不会高频变动。适合隔几天或每周查看一次。</p>
+    </div>
+    <div class="faq-item">
+      <strong>关于收藏</strong>
+      <p>将链接存入浏览器收藏夹或其他书签工具即可。页面不需要 cookie 或账户关联。</p>
+    </div>
+    <div class="faq-item">
+      <strong>关于信息范围</strong>
+      <p>涵盖 2026 年世界杯的主要公开信息，包括赛程、队伍、历史数据等。不包含实时比分直播或互动社区。</p>
+    </div>
+  </div>
+
+  <!-- 页脚/提示 -->
+  <div class="foot-note">
+    <span>© 2026 · 保持关注</span>
+    <span>
+      <a href="https://appchina-fifa2026.com">世界杯</a> · 再次访问的入口
+    </span>
+  </div>
+
+</div>
+</body>
+</html>
