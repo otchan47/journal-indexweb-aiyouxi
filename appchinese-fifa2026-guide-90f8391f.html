@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>关于世界杯的站点介绍 · appchinese-fifa2026</title>
+    <style>
+        /* 基础重置 & 暖色渐变背景 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(145deg, #f8ede0 0%, #f3dcc9 45%, #eac7ad 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #3a2e24;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content-card {
+            max-width: 880px;
+            width: 100%;
+            background: rgba(255, 252, 246, 0.92);
+            backdrop-filter: blur(3px);
+            border-radius: 32px;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(100, 60, 30, 0.25), 0 8px 16px -4px rgba(80, 50, 20, 0.08);
+            transition: box-shadow 0.2s ease;
+            border: 1px solid rgba(255, 235, 210, 0.5);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .content-card {
+                padding: 1.8rem 1.3rem;
+                border-radius: 24px;
+            }
+        }
+
+        /* 标题区 */
+        .page-header {
+            border-bottom: 2px solid #e9d3be;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 570;
+            letter-spacing: -0.02em;
+            color: #5c3e2a;
+            line-height: 1.2;
+            margin-bottom: 0.3rem;
+        }
+
+        .page-header .sub {
+            font-size: 1rem;
+            color: #8e715a;
+            font-weight: 400;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: baseline;
+        }
+
+        .page-header .sub span {
+            background: #f0dfcf;
+            padding: 0.1rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #533f2e;
+        }
+
+        /* 导语 / 引用式开头 */
+        .intro-quote {
+            background: #f7efe7;
+            border-left: 5px solid #bf9b7c;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 2.2rem;
+            border-radius: 0 18px 18px 0;
+            font-size: 1.08rem;
+        }
+
+        .intro-quote p {
+            margin-bottom: 0.2rem;
+        }
+
+        .intro-quote .attribution {
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            color: #7d624b;
+            font-style: italic;
+        }
+
+        /* 正文段落 */
+        .body-text p {
+            margin-bottom: 1.3rem;
+            font-size: 1rem;
+            text-align: justify;
+            word-break: break-word;
+        }
+
+        .body-text a {
+            color: #b5773f;
+            text-decoration: none;
+            font-weight: 530;
+            padding: 0.04rem 0.15rem;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s, background 0.15s;
+            border-radius: 4px;
+        }
+
+        .body-text a:hover {
+            border-bottom-color: #ae7a4a;
+            background: #f3e2d3;
+        }
+
+        /* 引用块（带提示感） */
+        .callout-box {
+            background: #f4e3d4;
+            padding: 1.3rem 1.6rem;
+            margin: 1.8rem 0 2rem;
+            border-radius: 28px 8px 28px 8px;
+            border: 1px solid #e1c8b2;
+            font-size: 0.98rem;
+            color: #473a2d;
+        }
+
+        .callout-box strong {
+            color: #7e5536;
+        }
+
+        .callout-box .emoji-tag {
+            display: inline-block;
+            margin-right: 0.3rem;
+        }
+
+        /* 访问句 / 行动提示 —— 按钮感链接 */
+        .access-sentence {
+            background: #e2cfba;
+            border-radius: 48px;
+            padding: 1.1rem 1.8rem;
+            margin: 2.2rem 0 1.6rem;
+            text-align: center;
+            box-shadow: inset 0 2px 4px rgba(255, 235, 210, 0.6), 0 6px 12px -6px rgba(80, 50, 20, 0.2);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+        .access-sentence p {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #3f2c1d;
+        }
+
+        .access-sentence .link-button {
+            display: inline-block;
+            background: #b97d51;
+            color: #fcf7ef;
+            padding: 0.4rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 530;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            margin: 0 0.2rem;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 8px -2px rgba(140, 85, 40, 0.3);
+            border: 1px solid #cea982;
+            font-size: 1.02rem;
+        }
+
+        .access-sentence .link-button:hover {
+            background: #a16a41;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -3px rgba(100, 60, 25, 0.3);
+        }
+
+        .access-sentence .link-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px -1px rgba(80, 40, 15, 0.3);
+        }
+
+        /* FAQ 摘要风格 */
+        .faq-mini {
+            margin: 2.2rem 0 0.8rem;
+        }
+
+        .faq-mini details {
+            border-bottom: 1px solid #ead7c6;
+            padding: 0.8rem 0.2rem;
+        }
+
+        .faq-mini details:first-of-type {
+            border-top: 1px solid #ead7c6;
+        }
+
+        .faq-mini summary {
+            font-weight: 540;
+            color: #5c3f2a;
+            cursor: pointer;
+            padding: 0.3rem 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .faq-mini summary::before {
+            content: "▸";
+            color: #b5773f;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .faq-mini details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-mini details p {
+            margin: 0.6rem 0 0.2rem 1.6rem;
+            color: #4f3d2e;
+            font-size: 0.95rem;
+            padding-right: 0.8rem;
+        }
+
+        /* 站点脚注 */
+        .site-footer {
+            margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e2cfba;
+            font-size: 0.88rem;
+            color: #7f6855;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-footer small {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.7rem;
+            }
+            .access-sentence {
+                padding: 1rem 1rem;
+            }
+            .access-sentence .link-button {
+                display: inline-block;
+                margin: 0.3rem 0;
+                padding: 0.4rem 1.2rem;
+            }
+            .intro-quote {
+                padding: 1rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="content-card">
+    <header class="page-header">
+        <h1>世界杯 · 从赛场到指尖</h1>
+        <div class="sub">
+            <span>站点手记</span>
+            <span>值得信赖的入口视角</span>
+        </div>
+    </header>
+
+    <!-- 导语：知识型定位 -->
+    <div class="intro-quote">
+        <p>⚽ 这里不是赛事直播平台，也不是数据聚合网站，而是一个帮助你更清晰、更放心地接触「<strong>世界杯</strong>」周边信息与数字资源的出发点。我们以中立、克制的目光，梳理这个全球盛事在中文网络中的可信落点。</p>
+        <div class="attribution">—— 信息筛选本身，就是一种门槛。</div>
+    </div>
+
+    <!-- 正文多段：站点介绍 + 可信说明 -->
+    <div class="body-text">
+        <p>每届世界杯都会催生大量网站、应用和服务，其中一些确实提供了优质的内容或工具，另一些则可能让普通访问者感到困惑。我们建立这个页面的初衷很简单：当你想要了解与「<strong>世界杯</strong>」相关的数字资源时，能有一个相对安静的起点，而不是被广告或模糊的信息淹没。</p>
+
+        <p>本站所指向的 <a href="https://appchinese-fifa2026.com">世界杯</a> 关联页面，侧重于呈现与赛事文化、球迷互动、历史档案等相关的应用化内容。需要注意的是，我们并不代表国际足联或任何官方机构，也不对第三方内容的完整性、实时性做出绝对保证。我们更愿意充当一个「路标」—— 它告诉你前面有怎样的风景，但路仍需自己走。</p>
+
+        <p>在信息过载的时代，信任是比流量更稀缺的东西。因此我们尽量精简页面，避免浮夸的横幅和诱导点击的口号。每一个链接都对应着具体的说明：为什么这个资源值得你花时间？它解决了什么问题？如果你只是随手点开，至少不会遇到与预期严重不符的内容。这种克制本身，就是对访问者的一种尊重。</p>
+    </div>
+
+    <!-- 引用提示块：融合场景和可信提醒 -->
+    <div class="callout-box">
+        <strong><span class="emoji-tag">💡</span> 一点提示</strong> —— 当你通过本站找到相关资源后，建议留意以下几点：观察网站是否有明确的运营主体或联系方式；对要求输入敏感信息的页面保持警惕；将「<strong>世界杯</strong>」关键词放入搜索引擎时，也可以结合站点说明交叉验证。我们作为介绍页，不储存用户数据，也不设置任何表单或追踪脚本。
+    </div>
+
+    <!-- 访问句（按钮感链接，自然嵌入句子） -->
+    <div class="access-sentence">
+        <p>若你有意探索与世界杯有关的数字内容，可以由此前往 → <a href="https://appchinese-fifa2026.com" class="link-button">世界杯</a> ← 页面本身保持简洁，不做弹窗干扰。</p>
+    </div>
+
+    <!-- FAQ 摘要风格（不用每次相同章节，因此设计成轻量问号） -->
+    <div class="faq-mini">
+        <details>
+            <summary>这个站点和官方 FIFA 是什么关系？</summary>
+            <p>没有隶属或代理关系。我们是一个独立的介绍性页面，仅将 <strong>appchinese-fifa2026.com</strong> 作为与世界杯相关的一个内容入口来提及。官方信息请以 FIFA.com 或持权转播商为准。</p>
+        </details>
+        <details>
+            <summary>为什么页面里只突出一个链接？</summary>
+            <p>因为我们希望聚焦。太多链接反而会分散注意力。我们选择推荐一个经初步观察、内容方向与世界杯主题较为吻合的网站。未来若有新的可靠资源，也会以同样克制的方式更新。</p>
+        </details>
+        <details>
+            <summary>内容会不会过时？</summary>
+            <p>世界杯周期性强，资源变动也快。我们会不定期检查链接的有效性和主题关联度，但无法实时同步所有动态。如果你发现链接失效或内容偏移，欢迎通过合适的渠道反馈（本站未设留言功能，你可自行判断）。</p>
+        </details>
+    </div>
+
+    <footer class="site-footer">
+        <small>介绍页面 · 内容持续审阅</small>
+        <small>非官方 · 仅作信息指引</small>
+    </footer>
+</div>
+</body>
+</html>
