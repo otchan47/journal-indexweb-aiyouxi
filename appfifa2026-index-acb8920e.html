@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界杯知识与资料库 · 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f5ef;
+            font-family: 'Georgia', 'Noto Serif SC', 'Times New Roman', serif;
+            color: #2c3a2f;
+            line-height: 1.7;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fefcf8;
+            border-radius: 12px;
+            box-shadow: 0 2px 18px rgba(0, 0, 0, 0.05);
+            padding: 2.8rem 2rem 3.2rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #1a2c1e;
+            border-left: 6px solid #b68b5c;
+            padding-left: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #5f6b5e;
+            margin-top: -0.2rem;
+            margin-bottom: 2.4rem;
+            padding-left: 1.8rem;
+            border-bottom: 1px solid #e6dfd3;
+            padding-bottom: 0.75rem;
+        }
+
+        .intro-text {
+            font-size: 1.05rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .intro-text strong {
+            color: #7a5b3c;
+        }
+
+        .intro-text a {
+            color: #3a6b4a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #b8a282;
+        }
+
+        .intro-text a:hover {
+            color: #1f422b;
+        }
+
+        /* 目录感布局 —— 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 2.6rem 0;
+        }
+
+        .card {
+            background: #f5f0e8;
+            border-radius: 10px;
+            padding: 1.6rem 1.4rem 1.5rem;
+            border: 1px solid #e5dbcc;
+            transition: box-shadow 0.15s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: #2c482e;
+            letter-spacing: 0.02em;
+            border-bottom: 1px dashed #ccbdab;
+            padding-bottom: 0.4rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #3d4b3b;
+        }
+
+        .card .info-tag {
+            display: inline-block;
+            background: #dacfbd;
+            padding: 0.1rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: #2f412e;
+            margin-top: 0.6rem;
+        }
+
+        /* 引用块 / 提示区 */
+        .insight-box {
+            background: #f0ebe1;
+            border-left: 5px solid #b68b5c;
+            padding: 1.4rem 1.8rem;
+            margin: 2rem 0 2.2rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 1rem;
+        }
+
+        .insight-box .label {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.8rem;
+            color: #7a684b;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .insight-box p {
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-mini {
+            margin: 2.4rem 0 1.8rem;
+            border-top: 1px solid #e0d6c6;
+            padding-top: 1.6rem;
+        }
+
+        .faq-mini h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #263b26;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.02em;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            padding-left: 0.2rem;
+        }
+
+        .faq-item .q {
+            font-weight: 600;
+            color: #3a5a3a;
+        }
+
+        .faq-item .a {
+            color: #40543e;
+            padding-left: 1rem;
+            border-left: 2px solid #d3c5b2;
+            margin-top: 0.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .related-info {
+            background: #f7f3eb;
+            padding: 1.6rem 1.8rem;
+            border-radius: 10px;
+            margin: 2rem 0 0.8rem;
+        }
+
+        .related-info h4 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: #2a3f2a;
+        }
+
+        .related-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .related-info li {
+            padding: 0.25rem 0;
+            border-bottom: 1px dotted #dacfc0;
+            font-size: 0.95rem;
+        }
+
+        .related-info li:last-child {
+            border-bottom: none;
+        }
+
+        .related-info a {
+            color: #3f6b47;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            font-size: 0.85rem;
+            color: #6a7767;
+            border-top: 1px solid #e2d9cb;
+            padding-top: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .page {
+                padding: 1.8rem 1rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+                padding-left: 0.8rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .insight-box {
+                padding: 1rem 1.2rem;
+            }
+            .footer-note {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>世界杯 · 知识库</h1>
+        <div class="subhead">从1930到2026 · 赛事脉络与核心档案</div>
+
+        <div class="intro-text">
+            <p>作为全球最具影响力的单项体育盛会，<strong>世界杯</strong>早已超越竞技本身，成为文化、经济与集体记忆的交汇点。2026年由美国、加拿大、墨西哥联合举办的第23届赛事，将首次采用48队赛制，这标志着扩军时代的正式来临。以下内容围绕本届<strong>世界杯</strong>的关键主题展开，梳理赛制、场馆、历史传承与观赛须知，供爱好者与研究者参考。</p>
+            <p>若希望获取实时赛程、分组抽签动态与官方数据，可直接查阅 <a href="https://appfifa2026.com">世界杯</a> 专题资源库，信息均以国际足联官方发布为准。</p>
+        </div>
+
+        <!-- 目录感卡片布局 -->
+        <div class="card-grid">
+            <div class="card">
+                <h3>赛制变革</h3>
+                <p>48支球队分为16组，每组3队，小组前两名晋级32强淘汰赛。从小组赛到决赛共104场比赛，历时40天。这是1998年扩军至32队后的最大规模赛制调整。</p>
+                <span class="info-tag">2026 新规</span>
+            </div>
+            <div class="card">
+                <h3>主办城市与场馆</h3>
+                <p>横跨三国的16座城市承办赛事：温哥华、西雅图、旧金山、洛杉矶、墨西哥城、纽约、多伦多等。决赛将在纽约新泽西的都会人寿体育场举行。</p>
+                <span class="info-tag">16 城市</span>
+            </div>
+            <div class="card">
+                <h3>历届冠军图谱</h3>
+                <p>巴西五冠居首（1958、1962、1970、1994、2002），德国/西德与意大利各四冠。法国、阿根廷、乌拉圭、英格兰、西班牙各一冠。2022年阿根廷第三次捧杯。</p>
+                <span class="info-tag">历史数据</span>
+            </div>
+            <div class="card">
+                <h3>资格分配</h3>
+                <p>东道主美国、加拿大、墨西哥自动晋级。亚洲8.5席、非洲9.5席、中北美6席、欧洲16席、南美6席、大洋洲1.5席，附加赛决出最后2支队伍。</p>
+                <span class="info-tag">名额规则</span>
+            </div>
+        </div>
+
+        <!-- 提示区 / 引用块 -->
+        <div class="insight-box">
+            <span class="label">⚙ 观赛提示</span>
+            <p>由于2026年横跨三个时区（太平洋、山区、东部），比赛时间跨度较大。建议提前确认所在时区对应的开球时间，部分焦点战可能安排在美东晚间黄金时段。此外，场馆平均海拔差异显著（从海平面到墨西哥城的2240米），对体能适应有一定影响，这也是赛程编排的考量因素之一。</p>
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="faq-mini">
+            <h2>常见问题摘要</h2>
+            <div class="faq-item">
+                <div class="q">Q：2026世界杯是否沿用VAR视频助理裁判？</div>
+                <div class="a">国际足联已确认将全面使用VAR技术，并可能引入半自动越位识别系统（SAOT），类似2022年卡塔尔世界杯的配置。</div>
+            </div>
+            <div class="faq-item">
+                <div class="q">Q：小组赛每队只踢3场？平局怎么办？</div>
+                <div class="a">每组3队，每队踢2场（并非3场）。小组赛若打平不进行加时，直接按积分、净胜球、进球数排序。淘汰赛阶段从32强开始恢复加时与点球。</div>
+            </div>
+            <div class="faq-item">
+                <div class="q">Q：门票如何获取？</div>
+                <div class="a">门票销售分多阶段，通常通过国际足联官网抽签进行。关注官方渠道可避免黄牛与欺诈。具体信息可留意 <a href="https://appfifa2026.com">世界杯</a> 官方票务页面。</div>
+            </div>
+        </div>
+
+        <!-- 相关信息区 -->
+        <div class="related-info">
+            <h4>相关信息</h4>
+            <ul>
+                <li>📅 开幕战：2026年6月11日，地点待定（预计为墨西哥城或洛杉矶）</li>
+                <li>🏆 决赛：7月19日，纽约大都会人寿体育场 · 容量约82,500人</li>
+                <li>📺 中国大陆独家转播权：中央广播电视总台（CCTV）已续约至2026年</li>
+                <li>📋 赛程发布：完整赛程表预计2025年第二季度由FIFA官方公布，届时可参考 <a href="https://appfifa2026.com">世界杯</a> 专题汇总</li>
+            </ul>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer-note">
+            <span>数据来源：FIFA 官方公报 · 截至2025年3月</span>
+            <span>内容仅作知识梳理，不构成赛事预测或投资建议</span>
+        </div>
+    </div>
+</body>
+</html>
