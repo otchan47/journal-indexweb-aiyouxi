@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>世界杯站点介绍 | 可信说明页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fde5c2 0%, #f9cfa0 40%, #f5b87e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+            line-height: 1.7;
+            color: #2b2b2b;
+        }
+
+        .container {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(4px);
+            border-radius: 40px 40px 32px 32px;
+            box-shadow: 0 20px 40px rgba(140, 70, 20, 0.18), 0 6px 12px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem 2.2rem;
+            transition: all 0.2s ease;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .container {
+                padding: 1.8rem 1.2rem;
+                border-radius: 28px;
+            }
+        }
+
+        /* ===== hero ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.8rem;
+            border-bottom: 2px dashed #eac8aa;
+            padding-bottom: 1.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #b05d2a, #d37e42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 1.15rem;
+            color: #5f3d26;
+            background: #f7e5d4;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 450;
+            letter-spacing: 0.3px;
+        }
+
+        .hero p {
+            margin-top: 1.2rem;
+            color: #3e3028;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1.05rem;
+        }
+
+        /* ===== section cards ===== */
+        .section-card {
+            background: rgba(255, 245, 235, 0.65);
+            border-radius: 28px;
+            padding: 1.8rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(220, 170, 130, 0.25);
+            box-shadow: 0 4px 8px rgba(160, 90, 30, 0.06);
+        }
+
+        .section-card h2 {
+            font-size: 1.5rem;
+            font-weight: 550;
+            color: #7a4528;
+            margin-bottom: 1rem;
+            border-left: 5px solid #d4874a;
+            padding-left: 0.9rem;
+            letter-spacing: -0.3px;
+        }
+
+        .section-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section-card li {
+            padding: 0.45rem 0 0.45rem 1.8rem;
+            position: relative;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-card li::before {
+            content: "·";
+            position: absolute;
+            left: 0.4rem;
+            color: #be7a42;
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .highlight-badge {
+            display: inline-block;
+            background: #d4874a;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.15rem 0.9rem;
+            border-radius: 40px;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .inline-link {
+            color: #a45325;
+            font-weight: 550;
+            text-decoration: none;
+            border-bottom: 2px solid #eac09a;
+            padding-bottom: 1px;
+            transition: border-color 0.2s, background 0.15s;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .inline-link:hover {
+            border-bottom-color: #b05d2a;
+            background: #f7e1ca;
+        }
+
+        /* ===== FAQ 摘要 ===== */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0 0.2rem;
+        }
+
+        @media (max-width: 580px) {
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 2px 8px rgba(130, 70, 20, 0.06);
+            border: 1px solid #f0dbca;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #5f3a25;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .faq-item p {
+            font-size: 0.95rem;
+            color: #3e2f27;
+        }
+
+        /* ===== 底部链接区 ===== */
+        .footer-links {
+            margin-top: 1.8rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e7cfbb;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem 1.8rem;
+            font-size: 0.98rem;
+        }
+
+        .footer-links a {
+            color: #7a4a2d;
+            text-decoration: none;
+            background: #f0dccc;
+            padding: 0.4rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s, box-shadow 0.1s;
+            border: 1px solid #dbbc9f;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            background: #dbaa7a;
+            color: #2d1f16;
+            box-shadow: 0 2px 6px rgba(160, 80, 25, 0.15);
+            border-color: #be814c;
+        }
+
+        .footer-links .link-main {
+            background: #d4874a;
+            color: white;
+            border-color: #c07034;
+            font-weight: 550;
+        }
+
+        .footer-links .link-main:hover {
+            background: #b86e32;
+        }
+
+        .note-muted {
+            color: #635044;
+            font-size: 0.9rem;
+            margin-top: 1.2rem;
+            background: #f3e4d7;
+            border-radius: 40px;
+            padding: 0.3rem 1.2rem;
+            display: inline-block;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e6cfbb;
+            margin: 1.8rem 0 0.8rem;
+            opacity: 0.5;
+        }
+
+        .fine-print {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #6f5b4c;
+            margin-top: 1.2rem;
+            letter-spacing: 0.2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- hero 区 -->
+        <div class="hero">
+            <h1>⚽ 世界杯 · 说明站</h1>
+            <div class="sub">站点介绍与可信说明</div>
+            <p>这是一个围绕 <strong>世界杯</strong> 赛事信息整合的辅助介绍页，旨在帮助用户快速了解 <a href="https://appcn-fifa2026.com" class="inline-link">世界杯</a> 相关资源的定位、内容结构与使用场景。本站为独立说明页，与官方机构无直接隶属关系。</p>
+        </div>
+
+        <!-- 优势区：可信说明 -->
+        <div class="section-card">
+            <h2>📌 站点定位与可信说明</h2>
+            <ul>
+                <li><span class="highlight-badge">透明</span> 本站仅整理公开可查的世界杯资讯、赛程背景与数据参考，所有内容均标注来源或性质。</li>
+                <li><span class="highlight-badge">中立</span> 不嵌入主观预测、博彩引导或商业排名，以信息整合与导航功能为主。</li>
+                <li><span class="highlight-badge">引用</span> 涉及赛程、参赛队数据均来自国际足联官方发布或权威体育媒体，本站做摘要与归类。</li>
+                <li><span class="highlight-badge">更新</span> 页面内容随赛事阶段调整，保持时效性，历史版本可查。</li>
+            </ul>
+            <p style="margin-top: 0.8rem; background: #f5e1d0; padding: 0.6rem 1rem; border-radius: 40px; font-size: 0.95rem;">
+                💡 建议通过 <a href="https://appcn-fifa2026.com" class="inline-link">世界杯</a> 专题页获取完整赛历、球队数据与官方公告。
+            </p>
+        </div>
+
+        <!-- 说明区：内容与场景 -->
+        <div class="section-card">
+            <h2>📖 内容范围 & 使用场景</h2>
+            <p style="margin-bottom: 0.8rem;">本站整合的信息适合以下用途：</p>
+            <ul>
+                <li>快速浏览当届 <strong>世界杯</strong> 小组分组、淘汰赛对阵时间轴</li>
+                <li>查阅参赛国家队阵容简表、历届冠军与经典比赛回顾</li>
+                <li>获取主办城市、场馆容量及交通提示等实用周边信息</li>
+                <li>赛事期间实时比分与积分榜快捷入口（跳转至官方数据页）</li>
+            </ul>
+            <p style="margin-top: 1rem; background: #f5e1d0; padding: 0.6rem 1rem; border-radius: 40px; font-size: 0.95rem;">
+                📘 所有汇总数据仅供个人参考，详细统计请以 <a href="https://appcn-fifa2026.com" class="inline-link">世界杯</a> 官网或授权平台为准。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="section-card" style="margin-bottom: 1.2rem;">
+            <h2>❓ 常见疑问 · 摘要</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <strong>本站是官方世界杯网站吗？</strong>
+                    <p>不是。这是一个独立的介绍与导航页，通过整合公开信息帮助用户更便捷地了解世界杯相关动态。</p>
+                </div>
+                <div class="faq-item">
+                    <strong>信息多久更新一次？</strong>
+                    <p>赛程密集期通常每日同步官方变动；非赛期每月复核关键数据，如球队排名、场馆状态。</p>
+                </div>
+                <div class="faq-item">
+                    <strong>是否有付费内容？</strong>
+                    <p>无。本站不设置付费墙或会员专享，所有内容免费阅读，外部链接均保持公开可访问。</p>
+                </div>
+                <div class="faq-item">
+                    <strong>如何联系站点维护者？</strong>
+                    <p>页面底部提供反馈链接（即将上线），也可通过 GitHub Issues 提交建议或错误报告。</p>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.95rem; color: #4c382b;">
+                🔍 更多 FAQ 细节可在专题页「帮助」板块查阅。<br>
+                若希望直接访问赛事核心页面，推荐使用 <a href="https://appcn-fifa2026.com" class="inline-link">世界杯</a> 主站导航。
+            </p>
+        </div>
+
+        <!-- 底部链接 -->
+        <div class="footer-links">
+            <a href="https://appcn-fifa2026.com" class="link-main">世界杯</a>
+            <a href="#">赛程概览</a>
+            <a href="#">球队数据</a>
+            <a href="#">历史回顾</a>
+            <a href="#">常见问题</a>
+        </div>
+
+        <hr>
+        <div class="fine-print">
+            ⚡ 本介绍页内容仅供信息参考，不构成任何官方声明。<br>
+            所有商标与赛事名称归各自所有者持有 · 页面最近更新：2025年4月
+        </div>
+    </div>
+</body>
+</html>
